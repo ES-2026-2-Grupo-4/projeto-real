@@ -99,3 +99,37 @@ Durante o processamento, valores não finitos foram desconsiderados. Para TCC e 
 
 Os valores válidos de TCC e LCC encontrados nesta coleta foram iguais a zero. Por isso, esses resultados devem ser interpretados com cautela, sem concluir automaticamente que as classes não apresentam coesão.
 
+
+## 8. Coletas e análises após refatorações
+
+Além da coleta original, foram realizadas novas coletas de métricas após a aplicação das refatorações, com o objetivo de observar possíveis alterações nas métricas estáticas do código.
+
+As coletas posteriores foram organizadas da seguinte forma:
+
+| Diretório | Descrição |
+|---|---|
+| `coleta-api-pos-r1-r2/` | CSVs coletados após as refatorações R1 e R2 |
+| `analise-api-pos-r1-r2/` | Resultados estatísticos das coletas após R1 e R2 |
+| `coleta-api-pos-r5/` | CSVs coletados após a refatoração R5 |
+| `analise-api-pos-r5/` | Resultados estatísticos da coleta após R5 |
+| `coleta-api-pos-r6/` | CSVs coletados após a refatoração R6 |
+| `analise-api-pos-r6/` | Resultados estatísticos da coleta após R6 |
+
+Cada diretório de coleta contém os arquivos `class.csv` e `method.csv`, produzidos pela ferramenta CK.
+
+### 8.1. Scripts de análise
+
+Foram desenvolvidos scripts específicos para processar os CSVs de cada coleta posterior:
+
+| Script | Entrada | Saída |
+|---|---|---|
+| `analisarMetricasPos.py` | `coleta-api-pos-r1-r2/` | `analise-api-pos-r1-r2/` |
+| `analisarMetricasPosR5.py` | `coleta-api-pos-r5/` | `analise-api-pos-r5/` |
+| `analisarMetricasPosR6.py` | `coleta-api-pos-r6/` | `analise-api-pos-r6/` |
+
+Cada script gera dois arquivos:
+
+- `resumo_metricas.csv`: estatísticas descritivas das métricas selecionadas;
+- `valores_extremos.csv`: registros associados aos valores extremos das métricas.
+
+Esses resultados permitem comparar as métricas coletadas antes e depois das refatorações, apoiando a avaliação de seus impactos estruturais no código.
